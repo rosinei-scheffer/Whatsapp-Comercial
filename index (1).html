@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atendimento WhatsApp</title>
+    <style>
+        :root {
+            --whatsapp-green: #25D366;
+            --whatsapp-dark: #075E54;
+            --bg-light: #efe7dd;
+        }
+
+        body {
+            font-family: 'Segoe UI', Helvetica, Arial, sans-serif;
+            background-color: #d1d1d1;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .chat-card {
+            width: 100%;
+            max-width: 450px;
+            height: 100%;
+            max-height: 600px;
+            background: var(--bg-light);
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .header {
+            background: var(--whatsapp-dark);
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+
+        .chat-body {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            background-image: url('https://user-images.githubusercontent.com/15075759/28719144-86dc0f70-73b1-11e7-911d-60d70fcded21.png');
+        }
+
+        .bubble {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            border-top-left-radius: 0;
+            margin-bottom: 15px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+            line-height: 1.4;
+        }
+
+        .btn-setor {
+            display: block;
+            background: var(--whatsapp-green);
+            color: white;
+            text-decoration: none;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+            transition: transform 0.2s;
+        }
+
+        .btn-setor:active {
+            transform: scale(0.98);
+        }
+
+        .footer {
+            padding: 10px;
+            text-align: center;
+            font-size: 0.8em;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+
+<div class="chat-card">
+    <div class="header">Comercial - Atendimento</div>
+    
+    <div class="chat-body">
+        <div class="bubble">
+            <span id="saudacao">Olá!</span><br>
+            Seja bem-vindo ao nosso canal comercial. <br><br>
+            <strong>Com quem você deseja falar?</strong>
+        </div>
+
+        <a id="link-antonio" href="#" class="btn-setor">1. Antônio (Comercial)</a>
+        <a id="link-tabata" href="#" class="btn-setor">2. Tábata (Comercial)</a>
+        <a id="link-elizeu" href="#" class="btn-setor">3. Elizeu (Comercial)</a>
+    </div>
+
+    <div class="footer">Selecione uma opção para iniciar a conversa.</div>
+</div>
+
+<script>
+    const numeroCentral = "5551982419467";
+
+    function iniciar() {
+        const agora = new Date();
+        const hora = agora.getHours();
+        let saudacaoTxt = "";
+
+        if (hora >= 5 && hora < 12) saudacaoTxt = "Bom dia";
+        else if (hora >= 12 && hora < 18) saudacaoTxt = "Boa tarde";
+        else saudacaoTxt = "Boa noite";
+
+        // Atualiza a saudação na tela
+        document.getElementById('saudacao').innerText = saudacaoTxt + "!";
+
+        // Configura os links com mensagens personalizadas para a central saber quem o cliente quer
+        const msgBase = encodeURIComponent(saudacaoTxt + ", gostaria de falar com o setor comercial: ");
+        
+        document.getElementById('link-antonio').href = `https://wa.me/${numeroCentral}?text=${msgBase}Antônio`;
+        document.getElementById('link-tabata').href = `https://wa.me/${numeroCentral}?text=${msgBase}Tábata`;
+        document.getElementById('link-elizeu').href = `https://wa.me/${numeroCentral}?text=${msgBase}Elizeu`;
+    }
+
+    window.onload = iniciar;
+</script>
+
+</body>
+</html>
